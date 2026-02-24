@@ -237,7 +237,6 @@ private fun HomeScreen(
                     HomeBottomToolbar(
                         scrollBehavior = scrollBehavior,
                         showIconRequests = uiState.hasIconRequests,
-                        onNavigateToAbout = navigateActions.toAbout,
                         onNavigateToIconRequest = navigateActions.toIconRequest,
                         onIconRequestUnavailable = {
                             coroutineScope.launch {

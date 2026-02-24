@@ -43,7 +43,6 @@ import app.lawnchair.lawnicons.ui.util.visitUrl
 @Composable
 fun BoxScope.HomeBottomToolbar(
     showIconRequests: Boolean,
-    onNavigateToAbout: () -> Unit,
     onNavigateToIconRequest: () -> Unit,
     onIconRequestUnavailable: () -> Unit,
     onExpandSearch: () -> Unit,
@@ -71,54 +70,6 @@ fun BoxScope.HomeBottomToolbar(
         },
         content = {
             SimpleTooltipBox(
-                label = stringResource(id = R.string.discord),
-            ) {
-                IconButton(
-                    onClick = {
-                        context.visitUrl(Constants.DISCORD)
-                    },
-                ) {
-                    Icon(
-                        imageVector = LawnIcons.Discord,
-                        contentDescription = stringResource(id = R.string.github),
-                        modifier = Modifier.requiredSize(24.dp),
-                    )
-                }
-            }
-
-            SimpleTooltipBox(
-                label = stringResource(id = R.string.github),
-            ) {
-                IconButton(
-                    onClick = {
-                        context.visitUrl(Constants.GITHUB)
-                    },
-                ) {
-                    Icon(
-                        imageVector = LawnIcons.Github,
-                        contentDescription = stringResource(id = R.string.github),
-                        modifier = Modifier.requiredSize(24.dp),
-                    )
-                }
-            }
-
-            SimpleTooltipBox(
-                label = stringResource(id = R.string.open_collective),
-            ) {
-                IconButton(
-                    onClick = {
-                        context.visitUrl(Constants.OPEN_COLLECTIVE)
-                    },
-                ) {
-                    Icon(
-                        imageVector = LawnIcons.OpenCollective,
-                        contentDescription = stringResource(id = R.string.github),
-                        modifier = Modifier.requiredSize(24.dp),
-                    )
-                }
-            }
-
-            SimpleTooltipBox(
                 label = stringResource(R.string.request_icons),
             ) {
                 IconButton(
@@ -133,18 +84,6 @@ fun BoxScope.HomeBottomToolbar(
                     Icon(
                         imageVector = LawnIcons.IconRequest,
                         contentDescription = stringResource(id = R.string.request_icons),
-                        modifier = Modifier.requiredSize(24.dp),
-                    )
-                }
-            }
-
-            SimpleTooltipBox(
-                label = stringResource(id = R.string.about),
-            ) {
-                IconButton(onClick = onNavigateToAbout) {
-                    Icon(
-                        imageVector = LawnIcons.About,
-                        contentDescription = stringResource(id = R.string.about),
                         modifier = Modifier.requiredSize(24.dp),
                     )
                 }
@@ -201,7 +140,6 @@ private fun HomeBottomToolbarPreview() {
         Box {
             HomeBottomToolbar(
                 showIconRequests = true,
-                onNavigateToAbout = {},
                 onNavigateToIconRequest = {},
                 onIconRequestUnavailable = {},
                 onExpandSearch = {},
