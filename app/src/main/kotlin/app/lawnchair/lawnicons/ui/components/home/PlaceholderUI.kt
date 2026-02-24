@@ -104,23 +104,7 @@ fun PlaceholderUI(
                     },
                 )
             }
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Box(
-                    modifier = Modifier
-                        .padding(horizontal = 8.dp)
-                        .padding(bottom = 12.dp)
-                        .height(48.dp)
-                        .fillMaxWidth()
-                        .clip(CircleShape)
-                        .placeholder(
-                            visible = true,
-                            color = MaterialTheme.colorScheme.surfaceContainer,
-                            highlight = PlaceholderHighlight.shimmer(
-                                MaterialTheme.colorScheme.surfaceContainerHigh,
-                            ),
-                        ),
-                ) {}
-            }
+
             items(100) {
                 Box(
                     contentAlignment = Alignment.Center,

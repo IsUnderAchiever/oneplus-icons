@@ -55,14 +55,7 @@ fun NewIconsCard(
         modifier = modifier
             .padding(horizontal = 8.dp)
             .widthIn(max = 400.dp),
-        content = {
-            ListRowLabel(
-                label = stringResource(
-                    R.string.new_icons_in_version,
-                    BuildConfig.VERSION_NAME,
-                ),
-            )
-        },
+        content = {},
         leadingContent = {
             Icon(
                 imageVector = LawnIcons.NewReleases,

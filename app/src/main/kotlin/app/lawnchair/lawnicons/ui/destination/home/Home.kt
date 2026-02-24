@@ -208,13 +208,7 @@ private fun HomeScreen(
                                 onLongClick = navigateActions.toDebugMenu,
                             )
                         }
-                        if (uiState.hasNewIcons) {
-                            item(
-                                span = { GridItemSpan(maxLineSpan) },
-                            ) {
-                                NewIconsCard(navigateActions.toNewIcons)
-                            }
-                        }
+
                         if (uiState.announcements.isNotEmpty()) {
                             item(
                                 span = { GridItemSpan(maxLineSpan) },
@@ -223,9 +217,6 @@ private fun HomeScreen(
                             }
                         }
                     }
-
-                    val string = stringResource(R.string.icon_requests_furfilled)
-
 
                 }
             }
