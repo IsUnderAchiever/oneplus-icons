@@ -23,8 +23,6 @@ import app.lawnchair.lawnicons.ui.destination.debugmenu.DebugMenu
 import app.lawnchair.lawnicons.ui.destination.debugmenu.debugMenuDestination
 import app.lawnchair.lawnicons.ui.destination.home.Home
 import app.lawnchair.lawnicons.ui.destination.home.homeDestination
-import app.lawnchair.lawnicons.ui.destination.iconrequest.IconRequest
-import app.lawnchair.lawnicons.ui.destination.iconrequest.iconRequestDestination
 import app.lawnchair.lawnicons.ui.destination.newicons.NewIcons
 import app.lawnchair.lawnicons.ui.destination.newicons.newIconsDestination
 import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
@@ -61,17 +59,11 @@ fun Lawnicons(
 
         val entryProvider = entryProvider {
             homeDestination(
-                onNavigateToAbout = { navigator.navigate(About) },
                 onNavigateToNewIcons = { navigator.navigate(NewIcons) },
-                onNavigateToIconRequest = { navigator.navigate(IconRequest) },
                 onNavigateToDebugMenu = { navigator.navigate(DebugMenu) },
                 isExpandedScreen = isExpandedScreen,
             )
             debugMenuDestination(
-                isExpandedScreen = isExpandedScreen,
-                onBack = navigator::goBack,
-            )
-            iconRequestDestination(
                 isExpandedScreen = isExpandedScreen,
                 onBack = navigator::goBack,
             )

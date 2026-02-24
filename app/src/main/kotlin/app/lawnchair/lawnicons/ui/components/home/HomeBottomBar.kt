@@ -42,9 +42,6 @@ import app.lawnchair.lawnicons.ui.util.visitUrl
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun BoxScope.HomeBottomToolbar(
-    showIconRequests: Boolean,
-    onNavigateToIconRequest: () -> Unit,
-    onIconRequestUnavailable: () -> Unit,
     onExpandSearch: () -> Unit,
     scrollBehavior: FloatingToolbarScrollBehavior,
     modifier: Modifier = Modifier,
@@ -68,27 +65,7 @@ fun BoxScope.HomeBottomToolbar(
                 }
             }
         },
-        content = {
-            SimpleTooltipBox(
-                label = stringResource(R.string.request_icons),
-            ) {
-                IconButton(
-                    onClick = {
-                        if (showIconRequests) {
-                            onNavigateToIconRequest()
-                        } else {
-                            onIconRequestUnavailable()
-                        }
-                    },
-                ) {
-                    Icon(
-                        imageVector = LawnIcons.IconRequest,
-                        contentDescription = stringResource(id = R.string.request_icons),
-                        modifier = Modifier.requiredSize(24.dp),
-                    )
-                }
-            }
-        },
+        content = {},
         modifier = modifier
             .align(Alignment.BottomCenter)
             .offset(y = -ScreenOffset)
@@ -139,9 +116,6 @@ private fun HomeBottomToolbarPreview() {
     PreviewProviders {
         Box {
             HomeBottomToolbar(
-                showIconRequests = true,
-                onNavigateToIconRequest = {},
-                onIconRequestUnavailable = {},
                 onExpandSearch = {},
                 scrollBehavior = FloatingToolbarDefaults.exitAlwaysScrollBehavior(
                     FloatingToolbarExitDirection.Bottom,

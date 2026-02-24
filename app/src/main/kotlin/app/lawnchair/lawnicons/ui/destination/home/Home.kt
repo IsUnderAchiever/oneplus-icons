@@ -97,9 +97,7 @@ fun EntryProviderScope<NavKey>.homeDestination(
 
 @Composable
 private fun Home(
-    onNavigateToAbout: () -> Unit,
     onNavigateToNewIcons: () -> Unit,
-    onNavigateToIconRequest: () -> Unit,
     onNavigateToDebugMenu: () -> Unit,
     isExpandedScreen: Boolean,
     modifier: Modifier = Modifier,
@@ -119,9 +117,7 @@ private fun Home(
 
     val navigateActions = remember {
         HomeNavigateActions(
-            toAbout = onNavigateToAbout,
             toNewIcons = onNavigateToNewIcons,
-            toIconRequest = onNavigateToIconRequest,
             toDebugMenu = onNavigateToDebugMenu,
         )
     }
@@ -236,20 +232,6 @@ private fun HomeScreen(
 
                     HomeBottomToolbar(
                         scrollBehavior = scrollBehavior,
-                        showIconRequests = uiState.hasIconRequests,
-                        onNavigateToIconRequest = navigateActions.toIconRequest,
-                        onIconRequestUnavailable = {
-                            coroutineScope.launch {
-                                val result = snackbarHostState
-                                    .showSnackbar(
-                                        message = string,
-                                        duration = SnackbarDuration.Short,
-                                    )
-                                if (result == SnackbarResult.Dismissed) {
-                                    snackbarHostState.currentSnackbarData?.dismiss()
-                                }
-                            }
-                        },
                         onExpandSearch = {
                             coroutineScope.launch {
                                 searchState.searchBarState.animateToExpanded()
@@ -313,9 +295,7 @@ private data class HomeSearchUiState(
 )
 
 private data class HomeNavigateActions(
-    val toAbout: () -> Unit,
     val toNewIcons: () -> Unit,
-    val toIconRequest: () -> Unit,
     val toDebugMenu: () -> Unit,
 )
 
@@ -333,9 +313,7 @@ private fun HomeScreenPreview() {
 
             val navigateActions = remember {
                 HomeNavigateActions(
-                    toAbout = {},
                     toNewIcons = {},
-                    toIconRequest = {},
                     toDebugMenu = {},
                 )
             }
