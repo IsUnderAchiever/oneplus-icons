@@ -79,16 +79,12 @@ data object Home : NavKey
 
 fun EntryProviderScope<NavKey>.homeDestination(
     isExpandedScreen: Boolean,
-    onNavigateToAbout: () -> Unit,
     onNavigateToNewIcons: () -> Unit,
-    onNavigateToIconRequest: () -> Unit,
     onNavigateToDebugMenu: () -> Unit,
 ) {
     entry<Home> {
         Home(
-            onNavigateToAbout = onNavigateToAbout,
             onNavigateToNewIcons = onNavigateToNewIcons,
-            onNavigateToIconRequest = onNavigateToIconRequest,
             onNavigateToDebugMenu = onNavigateToDebugMenu,
             isExpandedScreen = isExpandedScreen,
         )
@@ -230,14 +226,7 @@ private fun HomeScreen(
 
                     val string = stringResource(R.string.icon_requests_furfilled)
 
-                    HomeBottomToolbar(
-                        scrollBehavior = scrollBehavior,
-                        onExpandSearch = {
-                            coroutineScope.launch {
-                                searchState.searchBarState.animateToExpanded()
-                            }
-                        },
-                    )
+
                 }
             }
 

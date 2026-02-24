@@ -51,7 +51,7 @@ fun Lawnicons(
     ) {
         val navigationState = rememberNavigationState(
             startRoute = Home,
-            topLevelRoutes = setOf(Home, About, NewIcons, IconRequest, DebugMenu),
+            topLevelRoutes = setOf(Home, NewIcons, DebugMenu),
         )
         val navigator = remember { Navigator(navigationState) }
         val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
